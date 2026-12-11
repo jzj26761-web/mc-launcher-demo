@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftCore · Minecraft Java 版启动器界面演示</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 29,10 16,17 3,10' fill='%2334d399'/%3E%3Cpolygon points='3,10 16,17 16,29 3,22' fill='%23059669'/%3E%3Cpolygon points='29,10 16,17 16,29 29,22' fill='%23047857'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body[data-theme="obsidian"] {
+      --p-bg: #090c12;
+      --p-card: #121722;
+      --p-content: #0d1119;
+      --p-border: rgba(255, 255, 255, 0.11);
+      --p-text: #f1f5f9;
+      --p-muted: #94a3b8;
+      --p-primary: #10b981;
+      --p-primary-fg: #ffffff;
+      --p-secondary: rgba(255, 255, 255, 0.08);
+      --p-secondary-fg: #e2e8f0;
+
+      --l-bg: #0f1218;
+      --l-titlebar: #141923;
+      --l-sidebar: #161b26;
+      --l-surface: #1b2230;
+      --l-surface-hover: #232c3d;
+      --l-card: #1f2737;
+      --l-border: rgba(255, 255, 255, 0.09);
+      --l-border-strong: rgba(255, 255, 255, 0.16);
+      --l-text: #f1f5f9;
+      --l-muted: #94a3b8;
+      --l-accent: #10b981;
+      --l-accent-hover: #059669;
+      --l-accent-soft: rgba(16, 185, 129, 0.14);
+      --l-accent-text: #34d399;
+      --l-dock: rgba(20, 25, 35, 0.94);
+      --l-hero-grad: linear-gradient(135deg, #132a25 0%, #162436 52%, #1d1e32 100%);
+      --l-badge-bg: rgba(255, 255, 255, 0.07);
+      --l-input: #10151f;
+      --l-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.65);
+    }
+
+    body[data-theme="emerald"] {
+      --p-bg: #07110e;
+      --p-card: #0f201b;
+      --p-content: #0a1814;
+      --p-border: rgba(167, 243, 208, 0.14);
+      --p-text: #ecfdf5;
+      --p-muted: #86b3a3;
+      --p-primary: #22c55e;
+      --p-primary-fg: #042f1a;
+      --p-secondary: rgba(167, 243, 208, 0.09);
+      --p-secondary-fg: #d1fae5;
+
+      --l-bg: #0d1714;
+      --l-titlebar: #111f1b;
+      --l-sidebar: #13231e;
+      --l-surface: #182b25;
+      --l-surface-hover: #1f362e;
+      --l-card: #1b312a;
+      --l-border: rgba(167, 243, 208, 0.11);
+      --l-border-strong: rgba(167, 243, 208, 0.22);
+      --l-text: #ecfdf5;
+      --l-muted: #86b3a3;
+      --l-accent: #22c55e;
+      --l-accent-hover: #16a34a;
+      --l-accent-soft: rgba(34, 197, 94, 0.16);
+      --l-accent-text: #4ade80;
+      --l-dock: rgba(15, 30, 25, 0.94);
+      --l-hero-grad: linear-gradient(135deg, #103b2a 0%, #134438 50%, #1c3a3a 100%);
+      --l-badge-bg: rgba(167, 243, 208, 0.09);
+      --l-input: #0e1a16;
+      --l-shadow: 0 24px 64px -16px rgba(2, 24, 16, 0.65);
+    }
+
+    body[data-theme="light"] {
+      --p-bg: #eef2f6;
+      --p-card: #ffffff;
+      --p-content: #f8fafc;
+      --p-border: rgba(15, 23, 42, 0.1);
+      --p-text: #0f172a;
+      --p-muted: #475569;
+      --p-primary: #059669;
+      --p-primary-fg: #ffffff;
+      --p-secondary: rgba(15, 23, 42, 0.06);
+      --p-secondary-fg: #1e293b;
+
+      --l-bg: #f4f6f9;
+      --l-titlebar: #ffffff;
+      --l-sidebar: #eef2f7;
+      --l-surface: #ffffff;
+      --l-surface-hover: #f1f5f9;
+      --l-card: #ffffff;
+      --l-border: rgba(15, 23, 42, 0.09);
+      --l-border-strong: rgba(15, 23, 42, 0.16);
+      --l-text: #0f172a;
+      --l-muted: #475569;
+      --l-accent: #059669;
+      --l-accent-hover: #047857;
+      --l-accent-soft: rgba(5, 150, 105, 0.11);
+      --l-accent-text: #047857;
+      --l-dock: rgba(255, 255, 255, 0.94);
+      --l-hero-grad: linear-gradient(135deg, #dcfce7 0%, #e0f2fe 55%, #ede9fe 100%);
+      --l-badge-bg: rgba(15, 23, 42, 0.06);
+      --l-input: #f8fafc;
+      --l-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.18);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--p-bg);
+      color: var(--p-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 24px;
+      }
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .showcase-root {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Outer Showcase Header */
+    .showcase-header {
+      background-color: var(--p-card);
+      border: 1px solid var(--p-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .showcase-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .showcase-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--p-text);
+    }
+
+    .showcase-pill {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background-color: var(--p-secondary);
+      color: var(--p-secondary-fg);
+      border: 1px solid var(--p-border);
+    }
+
+    .showcase-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--p-muted);
+    }
+
+    .showcase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 8px;
+      background-color: var(--p-content);
+      border: 1px solid var(--p-border);
+      gap: 4px;
+    }
+
+    .theme-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: var(--p-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--p-text);
+    }
+
+    .theme-btn.is-active {
+      background-color: var(--p-primary);
+      color: var(--p-primary-fg);
+    }
+
+    .anno-btn {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--p-border);
+      background-color: var(--p-content);
+      color: var(--p-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      transition: background-color 0.15s ease;
+    }
+
+    .anno-btn:hover {
+      background-color: var(--p-secondary);
+    }
+
+    .anno-pill {
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: var(--p-secondary);
+      color: var(--p-muted);
+    }
+
+    .anno-pill.is-on {
+      background-color: #f59e0b;
+      color: #020617;
+      font-weight: 700;
+    }
+
+    /* Simulated Desktop Client Frame */
+    .launcher-shell {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--l-bg);
+      color: var(--l-text);
+      border: 1px solid var(--l-border-strong);
+      box-shadow: var(--l-shadow);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .l-callout {
+      display: none;
+      position: absolute;
+      z-index: 20;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #f59e0b;
+      color: #020617;
+      font-weight: 700;
+      font-size: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .annotations-on .l-callout {
+      display: inline-flex;
+    }
+
+    .annotations-on .l-zone-highlight {
+      outline: 1.5px dashed #f59e0b;
+      outline-offset: -2px;
+    }
+
+    /* Custom Scrollbar */
+    .l-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .l-scroll::-webkit-scrollbar-thumb {
+      background: var(--l-border-strong);
+      border-radius: 9999px;
+    }
+    .l-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* Titlebar */
+    .l-titlebar {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: var(--l-titlebar);
+      border-bottom: 1px solid var(--l-border);
+    }
+
+    .l-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .l-brand-name {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .l-brand-badge {
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+      background-color: var(--l-accent-soft);
+      color: var(--l-accent-text);
+    }
+
+    .l-search-wrap {
+      flex: 1 1 180px;
+      max-width: 448px;
+      margin: 0 4px;
+    }
+
+    .l-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-input);
+      font-size: 12px;
+    }
+
+    .l-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 12px;
+      color: var(--l-text);
+    }
+
+    .l-search-input::placeholder {
+      color: var(--l-muted);
+    }
+
+    .l-kbd {
+      display: none;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: var(--l-badge-bg);
+      color: var(--l-muted);
+      white-space: nowrap;
+    }
+
+    .l-titlebar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .l-task-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-surface);
+      color: var(--l-text);
+      cursor: pointer;
+    }
+
+    .l-task-badge {
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--l-accent-soft);
+      color: var(--l-accent-text);
+    }
+
+    .l-win-controls {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding-left: 6px;
+      border-left: 1px solid var(--l-border);
+    }
+
+    .l-win-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--l-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .l-win-btn:hover {
+      opacity: 0.85;
+    }
+
+    .l-win-btn.is-close:hover {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fb7185;
+    }
+
+    @media (min-width: 640px) {
+      .l-kbd {
+        display: inline;
+      }
+      .l-win-controls {
+        display: flex;
+      }
+    }
+
+    /* Body Layout */
+    .l-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+    }
+
+    .l-sidebar {
+      position: relative;
+      width: 100%;
+      flex-shrink: 0;
+      background-color: var(--l-sidebar);
+      border-bottom: 1px solid var(--l-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      gap: 12px;
+    }
+
+    .l-sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .l-account-wrap {
+      position: relative;
+    }
+
+    .l-account-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-surface);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .l-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--l-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .l-account-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .l-account-name {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .l-account-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--l-muted);
+    }
+
+    .l-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .dot-emerald { background-color: #34d399; }
+    .dot-sky { background-color: #38bdf8; }
+    .dot-amber { background-color: #fbbf24; }
+
+    .l-account-dd {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      border-radius: 12px;
+      border: 1px solid var(--l-border-strong);
+      background-color: var(--l-card);
+      padding: 6px;
+      z-index: 30;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .l-account-dd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      text-align: left;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .l-nav {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 4px;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .l-sidebar-footer {
+      display: none;
+      padding-top: 12px;
+      border-top: 1px solid var(--l-border);
+      font-size: 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .l-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .l-body {
+        flex-direction: row;
+      }
+      .l-sidebar {
+        width: 228px;
+        border-bottom: none;
+        border-right: 1px solid var(--l-border);
+      }
+      .l-nav {
+        flex-direction: column;
+        padding-bottom: 0;
+      }
+      .l-sidebar-footer {
+        display: flex;
+      }
+    }
+
+    /* Main Column */
+    .l-main-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      justify-content: space-between;
+    }
+
+    .l-viewport {
+      position: relative;
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 640px) {
+      .l-viewport {
+        padding: 20px;
+      }
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero Banner */
+    .l-hero {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--l-border-strong);
+      background: var(--l-hero-grad);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .l-hero {
+        padding: 24px;
+      }
+    }
+
+    .l-hero-svg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      width: auto;
+      opacity: 0.3;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .l-hero-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .l-hero-content {
+        flex-direction: row;
+        align-items: flex-end;
+      }
+    }
+
+    .l-hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 576px;
+    }
+
+    .l-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .l-badge-accent {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 600;
+      background-color: var(--l-accent-soft);
+      color: var(--l-accent-text);
+    }
+
+    .l-badge-neutral {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-badge-bg);
+    }
+
+    .l-hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 640px) {
+      .l-hero-title {
+        font-size: 24px;
+      }
+    }
+
+    .l-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .l-meta-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-surface);
+      font-weight: 500;
+    }
+
+    .l-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .l-btn-surface {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--l-border-strong);
+      background-color: var(--l-surface);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .l-btn-surface:hover {
+      background-color: var(--l-surface-hover);
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .grid-12 {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .col-7 { grid-column: span 7 / span 7; }
+      .col-5 { grid-column: span 5 / span 5; }
+    }
+
+    .l-card {
+      border-radius: 12px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-card);
+      padding: 14px;
+    }
+
+    .l-card-lg {
+      border-radius: 12px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-card);
+      padding: 16px;
+    }
+
+    .l-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .l-section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .l-tab-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .l-tab-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--l-muted);
+    }
+
+    .l-btn-primary {
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background-color: var(--l-accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .l-btn-primary:hover {
+      background-color: var(--l-accent-hover);
+    }
+
+    .l-btn-outline {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--l-border-strong);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .l-filter-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-surface);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .l-cat-btn {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-surface);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .l-input, .l-select {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-input);
+      color: var(--l-text);
+      outline: none;
+    }
+
+    .l-divide-list {
+      border-radius: 12px;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-card);
+    }
+
+    .l-divide-item {
+      padding: 14px;
+      border-bottom: 1px solid var(--l-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .l-divide-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Progress Bars */
+    .l-progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background-color: var(--l-badge-bg);
+    }
+
+    .l-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background-color: var(--l-accent);
+      transition: width 0.3s ease;
+    }
+
+    /* Sticky Launch Dock */
+    .l-dock {
+      position: relative;
+      border-top: 1px solid var(--l-border-strong);
+      background-color: var(--l-dock);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .l-dock {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .l-dock-inst {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .l-dock-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--l-border);
+      background-color: var(--l-accent-soft);
+    }
+
+    .l-launch-cta {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--l-accent);
+      box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.45);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 140px;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    .l-launch-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* Live Log Drawer */
+    .l-log-drawer {
+      border-top: 1px solid var(--l-border);
+      background-color: var(--l-input);
+      padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .l-log-lines {
+      max-height: 112px;
+      overflow-y: auto;
+      color: var(--l-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Modal */
+    .l-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+    }
+
+    .l-modal-card {
+      width: 100%;
+      max-width: 448px;
+      border-radius: 16px;
+      border: 1px solid var(--l-border-strong);
+      background-color: var(--l-card);
+      color: var(--l-text);
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Toast */
+    .l-toast {
+      position: absolute;
+      top: 56px;
+      right: 16px;
+      z-index: 50;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--l-accent);
+      background-color: var(--l-card);
+      color: var(--l-text);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Structural Legend Card */
+    .legend-card {
+      background-color: var(--p-card);
+      border: 1px solid var(--p-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      font-size: 12px;
+    }
+    @media (min-width: 640px) {
+      .legend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .legend-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .legend-item {
+      padding: 12px;
+      border-radius: 8px;
+      background-color: var(--p-content);
+      border: 1px solid var(--p-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .legend-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #f59e0b;
+      color: #020617;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body data-theme="obsidian">
+  <div id="showcase-root" class="showcase-root">
+
+    <!-- Outer Showcase Control Bar -->
+    <header class="showcase-header">
+      <div style="min-width: 0;">
+        <div class="showcase-title-row">
+          <h1 class="showcase-title">CraftCore · MC Java 版启动器界面示意图</h1>
+          <span class="showcase-pill">交互式原型</span>
+        </div>
+        <p class="showcase-subtitle">
+          点击左侧导航、实例卡片、资源安装、内存滑块或「开始游戏」即可实时交互；可切换配色与布局标注。
+        </p>
+      </div>
+
+      <div class="showcase-controls">
+        <div class="theme-group" role="group" aria-label="启动器配色方案">
+          <button type="button" data-theme-btn="obsidian" class="theme-btn is-active">曜石深色</button>
+          <button type="button" data-theme-btn="emerald" class="theme-btn">翡翠自然</button>
+          <button type="button" data-theme-btn="light" class="theme-btn">极简浅色</button>
+        </div>
+
+        <button id="toggle-annotations" type="button" class="anno-btn">
+          <span>🔍 布局标注模式</span>
+          <span id="anno-state-pill" class="anno-pill">关</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Simulated Desktop Client Frame -->
+    <main id="launcher-shell" class="launcher-shell">
+
+      <!-- ① Custom Frameless Titlebar -->
+      <div class="l-titlebar l-zone-highlight">
+        <span class="l-callout" style="left: 8px; top: 6px;">1</span>
+
+        <div class="l-brand">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="flex-shrink: 0;">
+            <polygon points="16,3 29,10 16,17 3,10" fill="#34d399" />
+            <polygon points="3,10 16,17 16,29 3,22" fill="#059669" />
+            <polygon points="29,10 16,17 16,29 29,22" fill="#047857" />
+            <polygon points="16,7 22,10 16,13 10,10" fill="#a7f3d0" opacity="0.85" />
+          </svg>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="l-brand-name">CraftCore</span>
+            <span class="l-brand-badge">Java Edition</span>
+          </div>
+        </div>
+
+        <div class="l-search-wrap">
+          <div class="l-search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--l-muted); flex-shrink: 0;" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="global-search-input" type="text" placeholder="搜索实例 / 模组 / 整合包 (按回车直达资源中心)" class="l-search-input" />
+            <span class="l-kbd">Ctrl+K</span>
+          </div>
+        </div>
+
+        <div class="l-titlebar-right">
+          <button id="titlebar-task-btn" type="button" class="l-task-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--l-accent-text);" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>任务</span>
+            <span id="titlebar-task-badge" class="l-task-badge">2</span>
+          </button>
+
+          <div class="l-win-controls">
+            <button type="button" title="最小化" class="l-win-btn">—</button>
+            <button type="button" title="最大化" class="l-win-btn">□</button>
+            <button type="button" title="关闭" class="l-win-btn is-close">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Body -->
+      <div class="l-body">
+
+        <!-- ② Left Navigation Rail -->
+        <aside class="l-sidebar l-zone-highlight">
+          <span class="l-callout" style="right: 8px; top: 8px;">2</span>
+
+          <div class="l-sidebar-top">
+            <!-- Account Switcher Card -->
+            <div class="l-account-wrap">
+              <button id="account-switcher-btn" type="button" class="l-account-btn">
+                <div id="account-avatar" class="l-avatar"></div>
+                <div class="l-account-info">
+                  <div id="account-name" class="l-account-name">Steve_Builder</div>
+                  <div class="l-account-sub">
+                    <span id="account-type-dot" class="l-dot dot-emerald"></span>
+                    <span id="account-type" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">微软正版</span>
+                  </div>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--l-muted); flex-shrink: 0;" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div id="account-dropdown" class="l-account-dd hidden"></div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="l-nav l-scroll" aria-label="主导航">
+              <button type="button" data-tab="home" class="nav-tab">
+                <span class="nav-tab-inner"><span>🏠</span><span>启动主页</span></span>
+              </button>
+              <button type="button" data-tab="instances" class="nav-tab">
+                <span class="nav-tab-inner"><span>📦</span><span>实例管理</span></span>
+              </button>
+              <button type="button" data-tab="discover" class="nav-tab">
+                <span class="nav-tab-inner"><span>🧩</span><span>资源中心</span></span>
+              </button>
+              <button type="button" data-tab="servers" class="nav-tab">
+                <span class="nav-tab-inner"><span>🌐</span><span>多人联机</span></span>
+              </button>
+              <button type="button" data-tab="downloads" class="nav-tab">
+                <span class="nav-tab-inner"><span>⬇️</span><span>下载任务</span></span>
+                <span id="nav-task-badge" class="l-task-badge">2</span>
+              </button>
+              <button type="button" data-tab="settings" class="nav-tab">
+                <span class="nav-tab-inner"><span>⚙️</span><span>全局设置</span></span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="l-sidebar-footer">
+            <div class="l-status-row">
+              <span style="color: var(--l-muted);">下载镜像</span>
+              <span id="sidebar-mirror-status" style="font-weight: 500; color: var(--l-accent-text);">BMCLAPI · 28ms</span>
+            </div>
+            <div class="l-status-row">
+              <span style="color: var(--l-muted);">默认运行时</span>
+              <span id="sidebar-java-status" style="font-weight: 500;">Java 21 就绪</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column -->
+        <div class="l-main-col">
+
+          <!-- ③ Main Content Viewport -->
+          <section class="l-viewport l-zone-highlight l-scroll">
+            <span class="l-callout" style="right: 12px; top: 12px;">3</span>
+
+            <!-- TAB 1: HOME -->
+            <div id="tab-home" class="tab-panel">
+              <div class="l-hero">
+                <svg viewBox="0 0 420 180" class="l-hero-svg" aria-hidden="true">
+                  <g>
+                    <polygon points="240,180 300,120 360,180" fill="#10b981" opacity="0.45" />
+                    <polygon points="300,180 365,95 420,180" fill="#34d399" opacity="0.4" />
+                    <polygon points="170,180 235,135 290,180" fill="#059669" opacity="0.35" />
+                    <rect x="330" y="24" width="32" height="32" rx="4" fill="#fde68a" opacity="0.65" />
+                    <rect x="276" y="42" width="14" height="14" rx="2" fill="#6ee7b7" opacity="0.55" />
+                    <rect x="242" y="68" width="10" height="10" rx="2" fill="#93c5fd" opacity="0.5" />
+                    <rect x="380" y="68" width="12" height="12" rx="2" fill="#a7f3d0" opacity="0.5" />
+                  </g>
+                </svg>
+
+                <div class="l-hero-content">
+                  <div class="l-hero-left">
+                    <div class="l-pill-row">
+                      <span class="l-badge-accent">当前选中实例</span>
+                      <span id="hero-isolation-badge" class="l-badge-neutral">独立版本隔离</span>
+                    </div>
+                    <h2 id="hero-instance-title" class="l-hero-title">1.21.4 极速光影优化包</h2>
+                    <div id="hero-instance-meta" class="l-meta-chips"></div>
+                  </div>
+
+                  <div class="l-hero-actions">
+                    <button type="button" data-quick-action="folder" class="l-btn-surface quick-action-btn">📁 打开目录</button>
+                    <button type="button" data-quick-action="mods" class="l-btn-surface quick-action-btn">🧩 模组管理</button>
+                    <button type="button" data-quick-action="settings" class="l-btn-surface quick-action-btn">🎛️ 实例设置</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3-Column Quick Status Strip -->
+              <div class="grid-3">
+                <div class="l-card" style="display: flex; flex-direction: column; gap: 4px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--l-muted);">
+                    <span>Java 与内存配置</span>
+                    <span>⚡</span>
+                  </div>
+                  <div id="home-java-readout" style="font-size: 14px; font-weight: 600;">Java 21 · 6 GB / 16 GB</div>
+                  <div style="font-size: 12px; color: var(--l-accent-text);">已启用 G1GC 低延迟参数</div>
+                </div>
+
+                <div class="l-card" style="display: flex; flex-direction: column; gap: 4px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--l-muted);">
+                    <span>存档与光影资产</span>
+                    <span>🗺️</span>
+                  </div>
+                  <div id="home-assets-readout" style="font-size: 14px; font-weight: 600;">4 个存档 · 3 套光影</div>
+                  <div style="font-size: 12px; color: var(--l-muted);">文件校验通过 · 无冲突依赖</div>
+                </div>
+
+                <div class="l-card" style="display: flex; flex-direction: column; gap: 4px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--l-muted);">
+                    <span>常用服务器直连</span>
+                    <span>📡</span>
+                  </div>
+                  <div style="font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">mc.craftcore.net</div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px;">
+                    <span style="color: var(--l-accent-text);">● 在线 42/100 · 24ms</span>
+                    <button type="button" id="home-quick-server-btn" style="background: transparent; border: none; text-decoration: underline; cursor: pointer; font-size: 12px;">直连</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Two-Column Lower Section -->
+              <div class="grid-12">
+                <div class="col-7">
+                  <div class="l-section-head">
+                    <h3 class="l-section-title">最近游玩实例</h3>
+                    <button type="button" data-jump-tab="instances" style="background: transparent; border: none; font-size: 12px; color: var(--l-accent-text); cursor: pointer;">查看全部实例 →</button>
+                  </div>
+                  <div id="home-recent-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
+
+                <div class="col-5">
+                  <div class="l-section-head">
+                    <h3 class="l-section-title">版本动态与模组更新</h3>
+                    <span style="font-size: 12px; color: var(--l-muted);">自动同步</span>
+                  </div>
+                  <div class="l-divide-list">
+                    <div class="l-divide-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span style="font-size: 12px; font-weight: 600;">Minecraft 1.21.4 正式版已支持</span>
+                        <span class="l-badge-accent">新版本</span>
+                      </div>
+                      <p style="margin: 0; font-size: 12px; color: var(--l-muted);">
+                        苍白花园群系与树脂方块现已适配 Fabric / NeoForge 主流加载器。
+                      </p>
+                    </div>
+                    <div class="l-divide-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span style="font-size: 12px; font-weight: 600;">Sodium 0.6.5 &amp; Iris 1.8 更新可用</span>
+                        <button type="button" data-jump-tab="discover" class="l-btn-outline" style="padding: 2px 8px; color: var(--l-accent-text);">前往更新</button>
+                      </div>
+                      <p style="margin: 0; font-size: 12px; color: var(--l-muted);">
+                        修复光影渲染管线在多线程区块加载时的帧率波动问题。
+                      </p>
+                    </div>
+                    <div class="l-divide-item">
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span style="font-size: 12px; font-weight: 600;">正版账号离线缓存提示</span>
+                        <span style="font-size: 12px; color: var(--l-muted);">安全</span>
+                      </div>
+                      <p style="margin: 0; font-size: 12px; color: var(--l-muted);">
+                        微软令牌将在 14 小时后自动静默刷新，无需重新登录。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: INSTANCES -->
+            <div id="tab-instances" class="tab-panel hidden">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                  <h2 class="l-tab-heading">实例管理</h2>
+                  <p class="l-tab-sub">每个游戏版本独立隔离存档、模组与配置文件，互不污染。</p>
+                </div>
+                <button id="open-new-instance-btn" type="button" class="l-btn-primary">+ 新建实例</button>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <button type="button" data-loader-filter="all" class="loader-filter-btn l-filter-pill">全部</button>
+                <button type="button" data-loader-filter="Fabric" class="loader-filter-btn l-filter-pill">Fabric</button>
+                <button type="button" data-loader-filter="Forge" class="loader-filter-btn l-filter-pill">Forge</button>
+                <button type="button" data-loader-filter="NeoForge" class="loader-filter-btn l-filter-pill">NeoForge</button>
+                <button type="button" data-loader-filter="Vanilla" class="loader-filter-btn l-filter-pill">原版</button>
+              </div>
+
+              <div id="instances-grid" class="grid-2"></div>
+            </div>
+
+            <!-- TAB 3: RESOURCE HUB -->
+            <div id="tab-discover" class="tab-panel hidden">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                  <h2 class="l-tab-heading">资源中心 · Modrinth &amp; CurseForge 聚合</h2>
+                  <p class="l-tab-sub">自动匹配当前实例版本与加载器，一键加入下载队列并自动补全前置模组。</p>
+                </div>
+                <span style="font-size: 12px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--l-border); background-color: var(--l-surface);">
+                  目标版本: <strong id="discover-target-ver">1.21.4</strong>
+                </span>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                  <button type="button" data-res-cat="all" class="res-cat-btn l-cat-btn">全部资源</button>
+                  <button type="button" data-res-cat="mod" class="res-cat-btn l-cat-btn">模组 Mod</button>
+                  <button type="button" data-res-cat="modpack" class="res-cat-btn l-cat-btn">整合包</button>
+                  <button type="button" data-res-cat="shader" class="res-cat-btn l-cat-btn">光影</button>
+                  <button type="button" data-res-cat="resourcepack" class="res-cat-btn l-cat-btn">材质包</button>
+                </div>
+
+                <input id="discover-search-input" type="text" placeholder="筛选名称或关键字..." class="l-input" style="min-width: 190px;" />
+              </div>
+
+              <div id="discover-list" class="grid-2"></div>
+            </div>
+
+            <!-- TAB 4: SERVERS -->
+            <div id="tab-servers" class="tab-panel hidden">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                  <h2 class="l-tab-heading">多人联机服务器</h2>
+                  <p class="l-tab-sub">无需先打开游戏主菜单，自动匹配对应客户端实例并直连进入服务器。</p>
+                </div>
+                <span style="font-size: 12px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--l-border); background-color: var(--l-surface);">已收藏 3 个服务器</span>
+              </div>
+
+              <div id="servers-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+            </div>
+
+            <!-- TAB 5: DOWNLOAD TASKS -->
+            <div id="tab-downloads" class="tab-panel hidden">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                  <h2 class="l-tab-heading">下载任务与镜像加速</h2>
+                  <p class="l-tab-sub">支持并发分片下载、SHA-1 校验与自动重试。</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <span style="color: var(--l-muted);">下载源:</span>
+                  <select id="mirror-select" class="l-select" style="cursor: pointer;">
+                    <option value="BMCLAPI · 28ms">BMCLAPI 国内加速 (推荐)</option>
+                    <option value="Mojang 官方源 · 142ms">Mojang / Modrinth 官方源</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="downloads-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+
+            <!-- TAB 6: SETTINGS -->
+            <div id="tab-settings" class="tab-panel hidden">
+              <div>
+                <h2 class="l-tab-heading">全局设置与运行环境</h2>
+                <p class="l-tab-sub">此处参数将实时同步至启动主页与底部启动坞预览。</p>
+              </div>
+
+              <div class="grid-2" style="gap: 16px;">
+                <div class="l-card-lg" style="display: flex; flex-direction: column; gap: 16px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span style="font-size: 14px; font-weight: 600;">JVM 内存与 Java 路径</span>
+                    <span id="settings-ram-badge" style="font-size: 12px; padding: 2px 8px; border-radius: 4px; font-weight: 600; background-color: var(--l-accent-soft); color: var(--l-accent-text);">6 GB</span>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--l-muted);">
+                      <span>最大分配内存 (-Xmx)</span>
+                      <span>本机物理内存: 16 GB</span>
+                    </div>
+                    <input id="ram-slider" type="range" min="2" max="16" step="1" value="6" style="width: 100%; accent-color: #10b981; cursor: pointer;" />
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--l-muted);">
+                      <span>2 GB</span><span>8 GB (推荐)</span><span>16 GB</span>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label style="font-size: 12px; color: var(--l-muted);">检测到的 Java 运行时</label>
+                    <select id="java-select" class="l-select" style="width: 100%; cursor: pointer;">
+                      <option value="Java 21">Eclipse Temurin JDK 21.0.5 (推荐 · MC 1.20.5+)</option>
+                      <option value="Java 17">Azul Zulu JDK 17.0.12 (MC 1.18 - 1.20.4)</option>
+                      <option value="Java 8">Liberica JDK 8u422 (MC 1.12.2 及以下)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="l-card-lg" style="display: flex; flex-direction: column; gap: 14px;">
+                  <span style="font-size: 14px; font-weight: 600;">启动行为与窗口分辨率</span>
+
+                  <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; cursor: pointer;">
+                    <div>
+                      <div style="font-weight: 500;">强制开启独立版本隔离</div>
+                      <div style="color: var(--l-muted);">按实例分目录存放 saves / mods / config</div>
+                    </div>
+                    <input id="toggle-isolation" type="checkbox" checked style="width: 16px; height: 16px; accent-color: #10b981; cursor: pointer;" />
+                  </label>
+
+                  <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; cursor: pointer;">
+                    <div>
+                      <div style="font-weight: 500;">游戏启动后自动最小化启动器</div>
+                      <div style="color: var(--l-muted);">降低后台 GPU 与内存占用</div>
+                    </div>
+                    <input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #10b981; cursor: pointer;" />
+                  </label>
+
+                  <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; cursor: pointer;">
+                    <div>
+                      <div style="font-weight: 500;">启动前校验缺失资源与库文件</div>
+                      <div style="color: var(--l-muted);">自动修复损坏的 JSON / Assets 索引</div>
+                    </div>
+                    <input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #10b981; cursor: pointer;" />
+                  </label>
+
+                  <div style="padding-top: 8px; border-top: 1px solid var(--l-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;">
+                    <span style="color: var(--l-muted);">默认游戏分辨率</span>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <input type="number" value="1280" class="l-input" style="width: 68px; text-align: center; padding: 4px 6px;" />
+                      <span>×</span>
+                      <input type="number" value="720" class="l-input" style="width: 68px; text-align: center; padding: 4px 6px;" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- ④ Bottom Sticky Launch Dock -->
+          <footer id="launch-dock" class="l-dock l-zone-highlight">
+            <span class="l-callout" style="left: 8px; top: -10px;">4</span>
+
+            <div class="l-dock-inst">
+              <div class="l-dock-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <polygon points="12,2 21,7 12,12 3,7" fill="#34d399" />
+                  <polygon points="3,7 12,12 12,22 3,17" fill="#059669" />
+                  <polygon points="21,7 12,12 12,22 21,17" fill="#047857" />
+                </svg>
+              </div>
+              <div style="min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span id="dock-instance-name" style="font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">1.21.4 极速光影优化包</span>
+                  <button type="button" data-jump-tab="instances" class="l-btn-outline" style="padding: 2px 6px; color: var(--l-muted); flex-shrink: 0;">切换</button>
+                </div>
+                <div id="dock-instance-sub" style="font-size: 12px; color: var(--l-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  Fabric 0.16.10 · Java 21 · 内存 6 GB
+                </div>
+              </div>
+            </div>
+
+            <div style="flex: 1; max-width: 448px; min-width: 0;">
+              <div id="dock-idle-status" style="font-size: 12px; display: flex; align-items: center; gap: 8px; color: var(--l-muted);">
+                <span class="l-dot dot-emerald"></span>
+                <span>就绪 · 依赖库与账号令牌已验证</span>
+              </div>
+              <div id="dock-progress-wrap" class="hidden" style="display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; gap: 8px;">
+                  <span id="dock-progress-label" style="font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">1/4 正在校验微软账号令牌...</span>
+                  <span id="dock-progress-pct" style="font-family: ui-monospace, monospace; color: var(--l-accent-text);">25%</span>
+                </div>
+                <div class="l-progress-track">
+                  <div id="dock-progress-bar" class="l-progress-fill" style="width: 25%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+              <button id="toggle-log-btn" type="button" class="l-btn-surface hidden" style="padding: 10px 12px; border-radius: 12px;">
+                📋 实时日志
+              </button>
+              <button id="launch-btn" type="button" class="l-launch-cta">
+                <span>▶</span>
+                <span id="launch-btn-text">开始游戏</span>
+              </button>
+            </div>
+          </footer>
+
+          <!-- Mini Live Log Drawer -->
+          <div id="live-log-drawer" class="l-log-drawer hidden">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 4px;">
+              <span style="font-weight: 600; color: var(--l-accent-text);">[CraftCore Process Monitor] · 实时输出日志</span>
+              <button id="close-log-btn" type="button" style="background: transparent; border: none; text-decoration: underline; cursor: pointer; font-size: 12px; color: var(--l-muted);">收起</button>
+            </div>
+            <div id="live-log-lines" class="l-log-lines l-scroll"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Modal: New Instance Preview -->
+      <div id="new-instance-modal" class="l-modal-backdrop hidden">
+        <div class="l-modal-card">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 14px; font-weight: 700;">新建游戏实例</h3>
+            <button id="close-new-instance-btn" type="button" style="background: transparent; border: none; font-size: 12px; padding: 4px 8px; cursor: pointer; color: var(--l-muted);">✕</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; font-size: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <label style="color: var(--l-muted);">实例名称</label>
+              <input id="new-inst-name" type="text" value="1.21.4 红石生电实验服" class="l-input" style="width: 100%;" />
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <label style="color: var(--l-muted);">Minecraft 版本</label>
+                <select id="new-inst-ver" class="l-select" style="width: 100%;">
+                  <option value="1.21.4">1.21.4 (最新正式版)</option>
+                  <option value="1.21.1">1.21.1</option>
+                  <option value="1.20.1">1.20.1</option>
+                </select>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <label style="color: var(--l-muted);">模组加载器</label>
+                <select id="new-inst-loader" class="l-select" style="width: 100%;">
+                  <option value="Fabric">Fabric</option>
+                  <option value="NeoForge">NeoForge</option>
+                  <option value="Forge">Forge</option>
+                  <option value="Vanilla">原版纯净</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px;">
+            <button id="cancel-new-instance-btn" type="button" class="l-btn-outline" style="padding: 8px 14px;">取消</button>
+            <button id="confirm-new-instance-btn" type="button" class="l-btn-primary">创建并切换</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Feedback Banner -->
+      <div id="launcher-toast" class="l-toast hidden"></div>
+    </main>
+
+    <!-- Structural Legend Card -->
+    <section id="annotation-legend" class="legend-card">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600;">界面结构说明（信息架构示意图）</h2>
+        <span style="font-size: 12px; color: var(--p-muted);">推荐桌面端默认窗口尺寸：1120 × 680 px · 支持无边框自定义标题栏</span>
+      </div>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <div style="font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <span class="legend-badge">1</span>
+            <span>无边框标题栏</span>
+          </div>
+          <p style="margin: 0; color: var(--p-muted);">整合品牌徽标、全局搜索框（快速检索实例与 Mod）及后台下载任务入口，压缩垂直空间。</p>
+        </div>
+
+        <div class="legend-item">
+          <div style="font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <span class="legend-badge">2</span>
+            <span>账号与侧边导航栏</span>
+          </div>
+          <p style="margin: 0; color: var(--p-muted);">顶部常驻头像与账号切换（正版/外置/离线），中部 6 大核心模块，底部实时显示镜像与 Java 状态。</p>
+        </div>
+
+        <div class="legend-item">
+          <div style="font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <span class="legend-badge">3</span>
+            <span>动态主工作区</span>
+          </div>
+          <p style="margin: 0; color: var(--p-muted);">主页聚合当前实例主视觉、环境摘要与最近游玩；其余标签承担实例隔离、资源下载、联机与参数配置。</p>
+        </div>
+
+        <div class="legend-item">
+          <div style="font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <span class="legend-badge">4</span>
+            <span>底部固定启动坞</span>
+          </div>
+          <p style="margin: 0; color: var(--p-muted);">始终锚定当前选中实例与主行动按钮「开始游戏」，启动时原地转为四阶段进度条与日志入口。</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const accounts = [
+        { id: 'steve', name: 'Steve_Builder', type: '微软正版', dot: 'dot-emerald', skin: '#3b82f6', hair: '#5c3c24', face: '#f2b891' },
+        { id: 'alex', name: 'Alex_Redstone', type: 'LittleSkin 外置登录', dot: 'dot-sky', skin: '#16a34a', hair: '#ea580c', face: '#fbd3b6' },
+        { id: 'offline', name: 'LocalCrafter', type: '离线模式', dot: 'dot-amber', skin: '#64748b', hair: '#334155', face: '#e2e8f0' }
+      ];
+
+      const instances = [
+        { id: 'inst-1', name: '1.21.4 极速光影优化包', version: '1.21.4', loader: 'Fabric', loaderVer: '0.16.10', mods: 48, saves: 4, shaders: 3, lastPlayed: '今天 19:40', hours: '64.5h', badgeColor: '#10b981' },
+        { id: 'inst-2', name: '1.20.1 机械动力工业服', version: '1.20.1', loader: 'Forge', loaderVer: '47.3.0', mods: 112, saves: 2, shaders: 1, lastPlayed: '昨天 22:15', hours: '128.0h', badgeColor: '#f59e0b' },
+        { id: 'inst-3', name: '1.21.4 原版纯净生存', version: '1.21.4', loader: 'Vanilla', loaderVer: '官方原版', mods: 0, saves: 6, shaders: 0, lastPlayed: '3 天前', hours: '19.2h', badgeColor: '#38bdf8' },
+        { id: 'inst-4', name: '1.21.1 灾变冒险整合包', version: '1.21.1', loader: 'NeoForge', loaderVer: '21.1.83', mods: 86, saves: 1, shaders: 2, lastPlayed: '上周', hours: '41.8h', badgeColor: '#a855f7' }
+      ];
+
+      const resources = [
+        { id: 'sodium', name: 'Sodium (钠)', category: 'mod', source: 'Modrinth', downloads: '6,840万', desc: '大幅提升帧率并降低渲染延迟的现代开源渲染引擎优化。', loaders: ['Fabric', 'NeoForge'], queued: false },
+        { id: 'iris', name: 'Iris Shaders', category: 'mod', source: 'Modrinth', downloads: '3,920万', desc: '兼容 Sodium 的高性能光影加载模组，支持主流光影包。', loaders: ['Fabric', 'NeoForge'], queued: false },
+        { id: 'jei', name: 'JEI 物品管理器', category: 'mod', source: 'CurseForge', downloads: '2.1亿', desc: '游戏中实时查看合成配方、工作台用途与物品 NBT 信息。', loaders: ['Forge', 'NeoForge', 'Fabric'], queued: false },
+        { id: 'create', name: 'Create (机械动力)', category: 'mod', source: 'CurseForge', downloads: '9,410万', desc: '基于旋转动力学、齿轮传动与自动化产线的硬核机械模组。', loaders: ['Forge', 'NeoForge'], queued: false },
+        { id: 'fo', name: 'Fabulously Optimized', category: 'modpack', source: 'Modrinth', downloads: '890万', desc: '开箱即用的帧率优化整合包，自带缩放、光影与动态光源。', loaders: ['Fabric'], queued: false },
+        { id: 'bsl', name: 'BSL Shaders v8.4', category: 'shader', source: 'Modrinth', downloads: '1,420万', desc: '色彩通透、性能均衡的经典大气散射与水反光影包。', loaders: ['Iris', 'OptiFine'], queued: false },
+        { id: 'faithful', name: 'Faithful 32x 高清原版', category: 'resourcepack', source: 'CurseForge', downloads: '3,100万', desc: '保留原版像素美术风格的同时将纹理分辨率提升至 32×32。', loaders: ['全版本'], queued: false }
+      ];
+
+      const servers = [
+        { id: 'srv-1', name: 'CraftCore 星尘生存服', addr: 'mc.craftcore.net', motd: '1.21.4 轻生电 · 红石友好 · 每日定时自动备份', players: '42 / 100', ping: '24ms', matchInstId: 'inst-1', color: '#10b981' },
+        { id: 'srv-2', name: '齿轮纪元 · 机械动力空岛', addr: 'create.craftcore.net', motd: 'Create 0.5.1 + 铁路物流 · 欢迎建筑与产线玩家', players: '18 / 60', ping: '31ms', matchInstId: 'inst-2', color: '#f59e0b' },
+        { id: 'srv-3', name: '原版纯净公益养老服', addr: 'vanilla.craftcore.net', motd: '零插件干扰 · 原版红石特性完整保留', players: '9 / 40', ping: '19ms', matchInstId: 'inst-3', color: '#38bdf8' }
+      ];
+
+      const downloads = [
+        { id: 'dl-1', title: 'Minecraft 1.21.4 核心资源索引', status: '已完成', pct: 100, speed: '18.4 MB/s', size: '412 MB' },
+        { id: 'dl-2', title: 'Fabric Loader 0.16.10 & API 依赖库', status: '下载中', pct: 68, speed: '12.6 MB/s', size: '24.8 MB' }
+      ];
+
+      let activeAccountIdx = 0;
+      let activeInstanceId = 'inst-1';
+      let activeLoaderFilter = 'all';
+      let activeResCat = 'all';
+      let ramGb = 6;
+      let selectedJava = 'Java 21';
+      let launchState = 'idle';
+      let launchTimers = [];
+      let toastTimer = null;
+
+      function getActiveInstance() {
+        return instances.find(i => i.id === activeInstanceId) || instances[0];
+      }
+
+      function renderPixelAvatar(acc) {
+        return `
+          <svg viewBox="0 0 16 16" width="36" height="36" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="16" height="16" fill="${acc.face}" />
+            <rect x="0" y="0" width="16" height="4" fill="${acc.hair}" />
+            <rect x="0" y="4" width="2" height="3" fill="${acc.hair}" />
+            <rect x="14" y="4" width="2" height="3" fill="${acc.hair}" />
+            <rect x="3" y="7" width="3" height="2" fill="#ffffff" />
+            <rect x="4" y="7" width="2" height="2" fill="${acc.skin}" />
+            <rect x="10" y="7" width="3" height="2" fill="#ffffff" />
+            <rect x="10" y="7" width="2" height="2" fill="${acc.skin}" />
+            <rect x="6" y="10" width="4" height="2" fill="#c07a5a" />
+            <rect x="5" y="12" width="6" height="2" fill="#7c3f2c" />
+          </svg>
+        `;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('launcher-toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function renderAccount() {
+        const acc = accounts[activeAccountIdx];
+        document.getElementById('account-avatar').innerHTML = renderPixelAvatar(acc);
+        document.getElementById('account-name').textContent = acc.name;
+        document.getElementById('account-type').textContent = acc.type;
+        document.getElementById('account-type-dot').className = `l-dot ${acc.dot}`;
+
+        const dd = document.getElementById('account-dropdown');
+        dd.innerHTML = accounts.map((item, idx) => `
+          <button type="button" data-acc-idx="${idx}" class="l-account-dd-item" style="background-color: ${idx === activeAccountIdx ? 'var(--l-accent-soft)' : 'transparent'}; font-weight: ${idx === activeAccountIdx ? '600' : '400'};">
+            <span class="l-dot ${item.dot}"></span>
+            <span style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</span>
+            <span style="color: var(--l-muted);">${item.type}</span>
+          </button>
+        `).join('');
+
+        dd.querySelectorAll('[data-acc-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeAccountIdx = Number(btn.dataset.accIdx);
+            dd.classList.add('hidden');
+            renderAccount();
+            showToast(`已切换账号：${accounts[activeAccountIdx].name}`);
+          });
+        });
+      }
+
+      function renderActiveInstanceUI() {
+        const inst = getActiveInstance();
+        document.getElementById('hero-instance-title').textContent = inst.name;
+        document.getElementById('hero-instance-meta').innerHTML = `
+          <span class="l-meta-chip">${inst.loader} ${inst.loaderVer}</span>
+          <span class="l-meta-chip">Minecraft ${inst.version}</span>
+          <span class="l-meta-chip">${inst.mods} 个模组</span>
+          <span class="l-meta-chip">上次游玩 · ${inst.lastPlayed}</span>
+        `;
+        document.getElementById('home-assets-readout').textContent = `${inst.saves} 个存档 · ${inst.shaders} 套光影`;
+        document.getElementById('discover-target-ver').textContent = inst.version;
+        document.getElementById('dock-instance-name').textContent = inst.name;
+        document.getElementById('dock-instance-sub').textContent = `${inst.loader} ${inst.loaderVer} · ${selectedJava} · 内存 ${ramGb} GB`;
+      }
+
+      function renderHomeRecent() {
+        const container = document.getElementById('home-recent-list');
+        container.innerHTML = instances.slice(0, 3).map(inst => {
+          const isActive = inst.id === activeInstanceId;
+          return `
+            <button type="button" data-select-inst="${inst.id}" style="width: 100%; text-align: left; border-radius: 12px; border: 1px solid ${isActive ? 'var(--l-accent)' : 'var(--l-border)'}; background-color: ${isActive ? 'var(--l-accent-soft)' : 'var(--l-card)'}; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;">
+              <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                <div style="width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; color: #ffffff; background-color: ${inst.badgeColor};">
+                  ${inst.loader.slice(0, 2).toUpperCase()}
+                </div>
+                <div style="min-width: 0;">
+                  <div style="font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${inst.name}</div>
+                  <div style="font-size: 12px; color: var(--l-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    ${inst.loader} · MC ${inst.version} · ${inst.mods} 个模组
+                  </div>
+                </div>
+              </div>
+              <div style="text-align: right; flex-shrink: 0;">
+                <span style="font-size: 12px; padding: 2px 8px; border-radius: 9999px; font-weight: 500; background-color: var(--l-badge-bg); color: ${isActive ? 'var(--l-accent-text)' : 'var(--l-muted)'};">
+                  ${isActive ? '当前选中' : inst.lastPlayed}
+                </span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-select-inst]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeInstanceId = btn.dataset.selectInst;
+            renderActiveInstanceUI();
+            renderHomeRecent();
+            renderInstancesGrid();
+            showToast(`已切换当前实例：${getActiveInstance().name}`);
+          });
+        });
+      }
+
+      function renderInstancesGrid() {
+        document.querySelectorAll('.loader-filter-btn').forEach(btn => {
+          const active = btn.dataset.loaderFilter === activeLoaderFilter;
+          btn.style.backgroundColor = active ? 'var(--l-accent-soft)' : 'var(--l-surface)';
+          btn.style.borderColor = active ? 'var(--l-accent)' : 'var(--l-border)';
+          btn.style.color = active ? 'var(--l-accent-text)' : 'var(--l-text)';
+        });
+
+        const filtered = activeLoaderFilter === 'all'
+          ? instances
+          : instances.filter(i => i.loader === activeLoaderFilter);
+
+        const grid = document.getElementById('instances-grid');
+        grid.innerHTML = filtered.map(inst => {
+          const isActive = inst.id === activeInstanceId;
+          return `
+            <div class="l-card-lg" style="border-color: ${isActive ? 'var(--l-accent)' : 'var(--l-border)'}; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+                <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                  <div style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; color: #ffffff; background-color: ${inst.badgeColor};">
+                    ${inst.loader.slice(0, 2).toUpperCase()}
+                  </div>
+                  <div style="min-width: 0;">
+                    <div style="font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${inst.name}</div>
+                    <div style="font-size: 12px; margin-top: 2px; color: var(--l-muted);">
+                      MC ${inst.version} · ${inst.loader} ${inst.loaderVer}
+                    </div>
+                  </div>
+                </div>
+                ${isActive ? `<span class="l-badge-accent" style="flex-shrink: 0;">当前</span>` : ''}
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--l-muted);">
+                <span>🧩 ${inst.mods} 模组</span>
+                <span>·</span>
+                <span>🗺️ ${inst.saves} 存档</span>
+                <span>·</span>
+                <span>⏱️ 累计 ${inst.hours}</span>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--l-border);">
+                <button type="button" data-pick-inst="${inst.id}" style="font-size: 12px; padding: 6px 12px; border-radius: 8px; border: none; font-weight: 500; cursor: pointer; background-color: ${isActive ? 'var(--l-accent-soft)' : 'var(--l-accent)'}; color: ${isActive ? 'var(--l-accent-text)' : '#ffffff'};">
+                  ${isActive ? '✓ 已设为当前' : '设为当前'}
+                </button>
+                <button type="button" data-inst-mods="${inst.id}" class="l-btn-outline">管理模组</button>
+                <button type="button" data-inst-dir="${inst.id}" class="l-btn-outline">打开目录</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-pick-inst]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeInstanceId = btn.dataset.pickInst;
+            renderActiveInstanceUI();
+            renderHomeRecent();
+            renderInstancesGrid();
+            showToast(`当前实例已切换为「${getActiveInstance().name}」`);
+          });
+        });
+        grid.querySelectorAll('[data-inst-mods]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab('discover'));
+        });
+        grid.querySelectorAll('[data-inst-dir]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const inst = instances.find(i => i.id === btn.dataset.instDir);
+            showToast(`模拟打开隔离目录：.minecraft/versions/${inst.name}/`);
+          });
+        });
+      }
+
+      function renderDiscover() {
+        document.querySelectorAll('.res-cat-btn').forEach(btn => {
+          const active = btn.dataset.resCat === activeResCat;
+          btn.style.backgroundColor = active ? 'var(--l-accent-soft)' : 'var(--l-surface)';
+          btn.style.borderColor = active ? 'var(--l-accent)' : 'var(--l-border)';
+          btn.style.color = active ? 'var(--l-accent-text)' : 'var(--l-text)';
+        });
+
+        const q = document.getElementById('discover-search-input').value.trim().toLowerCase();
+        const filtered = resources.filter(r => {
+          const matchCat = activeResCat === 'all' || r.category === activeResCat;
+          const matchQ = !q || r.name.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        const list = document.getElementById('discover-list');
+        if (!filtered.length) {
+          list.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 32px; font-size: 12px; border-radius: 12px; border: 1px solid var(--l-border); color: var(--l-muted);">未找到匹配的资源，试试清空关键词或切换分类。</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(r => `
+          <div class="l-card-lg" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+                <div>
+                  <div style="font-size: 14px; font-weight: 700;">${r.name}</div>
+                  <div style="font-size: 12px; margin-top: 2px; color: var(--l-muted);">${r.source} · 下载量 ${r.downloads}</div>
+                </div>
+                <span style="font-size: 12px; padding: 2px 8px; border-radius: 9999px; flex-shrink: 0; background-color: var(--l-badge-bg); color: var(--l-muted);">
+                  ${r.loaders.join(' / ')}
+                </span>
+              </div>
+              <p style="margin: 0; font-size: 12px; color: var(--l-muted);">${r.desc}</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--l-border);">
+              <span style="font-size: 12px; color: var(--l-accent-text);">兼容 ${getActiveInstance().version}</span>
+              <button type="button" data-install-res="${r.id}" style="font-size: 12px; padding: 6px 12px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; background-color: ${r.queued ? 'var(--l-accent-soft)' : 'var(--l-accent)'}; color: ${r.queued ? 'var(--l-accent-text)' : '#ffffff'};">
+                ${r.queued ? '✓ 已加入队列' : '⬇ 安装至当前实例'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-install-res]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const res = resources.find(x => x.id === btn.dataset.installRes);
+            if (!res || res.queued) return;
+            res.queued = true;
+            downloads.unshift({
+              id: 'dl-' + Date.now(),
+              title: `${res.name} (${getActiveInstance().version})`,
+              status: '下载中',
+              pct: 32,
+              speed: '14.2 MB/s',
+              size: '4.6 MB'
+            });
+            updateTaskBadges();
+            renderDiscover();
+            renderDownloads();
+            showToast(`已将「${res.name}」加入下载队列`);
+          });
+        });
+      }
+
+      function renderServers() {
+        const list = document.getElementById('servers-list');
+        list.innerHTML = servers.map(s => `
+          <div class="l-card-lg" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 260px;">
+              <div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #ffffff; flex-shrink: 0; background-color: ${s.color};">
+                MC
+              </div>
+              <div style="min-width: 0;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                  <span style="font-size: 14px; font-weight: 700;">${s.name}</span>
+                  <span style="font-size: 12px; padding: 2px 8px; border-radius: 4px; font-family: ui-monospace, monospace; background-color: var(--l-badge-bg); color: var(--l-muted);">${s.addr}</span>
+                </div>
+                <p style="margin: 2px 0 0; font-size: 12px; color: var(--l-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${s.motd}</p>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+              <div style="text-align: right; font-size: 12px;">
+                <div style="font-weight: 600; color: var(--l-accent-text);">● ${s.ping}</div>
+                <div style="color: var(--l-muted);">${s.players} 在线</div>
+              </div>
+              <button type="button" data-connect-srv="${s.id}" class="l-btn-primary">▶ 直连启动</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-connect-srv]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const srv = servers.find(x => x.id === btn.dataset.connectSrv);
+            if (!srv) return;
+            activeInstanceId = srv.matchInstId;
+            renderActiveInstanceUI();
+            renderHomeRecent();
+            renderInstancesGrid();
+            switchTab('home');
+            startLaunchSimulation(`直连 ${srv.addr}`);
+          });
+        });
+      }
+
+      function updateTaskBadges() {
+        const activeCount = downloads.filter(d => d.status !== '已完成').length;
+        document.getElementById('titlebar-task-badge').textContent = activeCount;
+        document.getElementById('nav-task-badge').textContent = activeCount;
+      }
+
+      function renderDownloads() {
+        updateTaskBadges();
+        const list = document.getElementById('downloads-list');
+        list.innerHTML = downloads.map(d => `
+          <div class="l-card" style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;">
+              <span style="font-weight: 600;">${d.title}</span>
+              <div style="display: flex; align-items: center; gap: 12px; color: var(--l-muted);">
+                <span>${d.size}</span>
+                <span>${d.status === '已完成' ? '校验通过' : d.speed}</span>
+                <span style="font-weight: 600; color: ${d.status === '已完成' ? 'var(--l-accent-text)' : 'var(--l-text)'};">${d.status} (${d.pct}%)</span>
+              </div>
+            </div>
+            <div class="l-progress-track">
+              <div class="l-progress-fill" style="width: ${d.pct}%;"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const target = document.getElementById('tab-' + tabId);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isCurrent = btn.dataset.tab === tabId;
+          btn.style.backgroundColor = isCurrent ? 'var(--l-accent-soft)' : 'transparent';
+          btn.style.color = isCurrent ? 'var(--l-accent-text)' : 'var(--l-text)';
+          btn.style.fontWeight = isCurrent ? '600' : '500';
+        });
+
+        const dock = document.getElementById('launch-dock');
+        dock.classList.toggle('hidden', !(tabId === 'home' || tabId === 'instances'));
+      }
+
+      function clearLaunchTimers() {
+        launchTimers.forEach(t => clearTimeout(t));
+        launchTimers = [];
+      }
+
+      function appendLog(line) {
+        const box = document.getElementById('live-log-lines');
+        const div = document.createElement('div');
+        div.textContent = line;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function resetLaunchDock() {
+        clearLaunchTimers();
+        launchState = 'idle';
+        document.getElementById('dock-idle-status').classList.remove('hidden');
+        document.getElementById('dock-progress-wrap').classList.add('hidden');
+        document.getElementById('toggle-log-btn').classList.add('hidden');
+        document.getElementById('live-log-drawer').classList.add('hidden');
+        document.getElementById('launch-btn').style.backgroundColor = 'var(--l-accent)';
+        document.getElementById('launch-btn-text').textContent = '开始游戏';
+      }
+
+      function startLaunchSimulation(serverNote) {
+        if (launchState === 'running') {
+          resetLaunchDock();
+          showToast('已模拟结束游戏进程');
+          return;
+        }
+        if (launchState === 'launching') return;
+
+        launchState = 'launching';
+        const inst = getActiveInstance();
+        const acc = accounts[activeAccountIdx];
+        const idle = document.getElementById('dock-idle-status');
+        const wrap = document.getElementById('dock-progress-wrap');
+        const label = document.getElementById('dock-progress-label');
+        const pct = document.getElementById('dock-progress-pct');
+        const bar = document.getElementById('dock-progress-bar');
+        const logBtn = document.getElementById('toggle-log-btn');
+        const btnText = document.getElementById('launch-btn-text');
+
+        document.getElementById('live-log-lines').innerHTML = '';
+        idle.classList.add('hidden');
+        wrap.classList.remove('hidden');
+        logBtn.classList.remove('hidden');
+        btnText.textContent = '启动中...';
+
+        const steps = [
+          { delay: 0, text: `1/4 校验账号令牌 (${acc.name})...`, p: '25%', log: `[Auth] Verified ${acc.type} session for ${acc.name}` },
+          { delay: 650, text: `2/4 检查 ${inst.version} 资源与 ${inst.mods} 个模组...`, p: '55%', log: `[Verify] All ${inst.mods} mods and assets matched SHA-1` },
+          { delay: 1350, text: `3/4 分配 ${ramGb} GB JVM 内存并拉起进程...`, p: '85%', log: `[JVM] Launching ${selectedJava} -Xmx${ramGb}G -XX:+UseG1GC ${serverNote ? '--server ' + serverNote : ''}` },
+          { delay: 2050, text: `4/4 游戏运行中 (PID 14820)${serverNote ? ' · ' + serverNote : ''}`, p: '100%', log: `[Client] LWJGL 3.3.3 initialized. Game window ready!` }
+        ];
+
+        steps.forEach((s, idx) => {
+          const t = setTimeout(() => {
+            label.textContent = s.text;
+            pct.textContent = s.p;
+            bar.style.width = s.p;
+            appendLog(s.log);
+            if (idx === steps.length - 1) {
+              launchState = 'running';
+              btnText.textContent = '结束模拟';
+              document.getElementById('launch-btn').style.backgroundColor = '#e11d48';
+            }
+          }, s.delay);
+          launchTimers.push(t);
+        });
+      }
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const theme = btn.dataset.themeBtn;
+          document.body.setAttribute('data-theme', theme);
+          document.querySelectorAll('.theme-btn').forEach(b => {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+
+      document.getElementById('toggle-annotations').addEventListener('click', () => {
+        const shell = document.getElementById('launcher-shell');
+        const on = shell.classList.toggle('annotations-on');
+        const pill = document.getElementById('anno-state-pill');
+        const legend = document.getElementById('annotation-legend');
+        pill.textContent = on ? '开' : '关';
+        pill.classList.toggle('is-on', on);
+        legend.style.borderColor = on ? '#f59e0b' : 'var(--p-border)';
+      });
+
+      document.getElementById('account-switcher-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('account-dropdown').classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        document.getElementById('account-dropdown').classList.add('hidden');
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
+      });
+      document.getElementById('titlebar-task-btn').addEventListener('click', () => switchTab('downloads'));
+
+      document.querySelectorAll('.quick-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.quickAction;
+          if (act === 'mods') switchTab('discover');
+          else if (act === 'settings') switchTab('settings');
+          else showToast(`模拟打开隔离目录：.minecraft/versions/${getActiveInstance().name}/`);
+        });
+      });
+      document.getElementById('home-quick-server-btn').addEventListener('click', () => {
+        startLaunchSimulation('直连 mc.craftcore.net');
+      });
+
+      const globalSearch = document.getElementById('global-search-input');
+      globalSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          document.getElementById('discover-search-input').value = globalSearch.value;
+          switchTab('discover');
+          renderDiscover();
+        }
+      });
+
+      document.querySelectorAll('.loader-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLoaderFilter = btn.dataset.loaderFilter;
+          renderInstancesGrid();
+        });
+      });
+
+      document.querySelectorAll('.res-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeResCat = btn.dataset.resCat;
+          renderDiscover();
+        });
+      });
+      document.getElementById('discover-search-input').addEventListener('input', renderDiscover);
+
+      const modal = document.getElementById('new-instance-modal');
+      document.getElementById('open-new-instance-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('close-new-instance-btn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancel-new-instance-btn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('confirm-new-instance-btn').addEventListener('click', () => {
+        const name = document.getElementById('new-inst-name').value.trim() || '新建 Minecraft 实例';
+        const ver = document.getElementById('new-inst-ver').value;
+        const loader = document.getElementById('new-inst-loader').value;
+        const newInst = {
+          id: 'inst-' + Date.now(),
+          name,
+          version: ver,
+          loader,
+          loaderVer: loader === 'Vanilla' ? '官方原版' : '最新稳定版',
+          mods: 0,
+          saves: 0,
+          shaders: 0,
+          lastPlayed: '刚刚创建',
+          hours: '0.0h',
+          badgeColor: '#06b6d4'
+        };
+        instances.unshift(newInst);
+        activeInstanceId = newInst.id;
+        modal.classList.add('hidden');
+        renderActiveInstanceUI();
+        renderHomeRecent();
+        renderInstancesGrid();
+        showToast(`已创建并切换至实例「${name}」`);
+      });
+
+      document.getElementById('ram-slider').addEventListener('input', (e) => {
+        ramGb = Number(e.target.value);
+        document.getElementById('settings-ram-badge').textContent = `${ramGb} GB`;
+        document.getElementById('home-java-readout').textContent = `${selectedJava} · ${ramGb} GB / 16 GB`;
+        renderActiveInstanceUI();
+      });
+      document.getElementById('java-select').addEventListener('change', (e) => {
+        selectedJava = e.target.value;
+        document.getElementById('sidebar-java-status').textContent = `${selectedJava} 就绪`;
+        document.getElementById('home-java-readout').textContent = `${selectedJava} · ${ramGb} GB / 16 GB`;
+        renderActiveInstanceUI();
+      });
+      document.getElementById('toggle-isolation').addEventListener('change', (e) => {
+        document.getElementById('hero-isolation-badge').textContent = e.target.checked ? '独立版本隔离' : '全局共享目录';
+      });
+      document.getElementById('mirror-select').addEventListener('change', (e) => {
+        document.getElementById('sidebar-mirror-status').textContent = e.target.value;
+        showToast(`下载源已切换为：${e.target.value}`);
+      });
+
+      document.getElementById('launch-btn').addEventListener('click', () => startLaunchSimulation(''));
+      document.getElementById('toggle-log-btn').addEventListener('click', () => {
+        document.getElementById('live-log-drawer').classList.toggle('hidden');
+      });
+      document.getElementById('close-log-btn').addEventListener('click', () => {
+        document.getElementById('live-log-drawer').classList.add('hidden');
+      });
+
+      renderAccount();
+      renderActiveInstanceUI();
+      renderHomeRecent();
+      renderInstancesGrid();
+      renderDiscover();
+      renderServers();
+      renderDownloads();
+      switchTab('home');
+    })();
+  </script>
+</body>
+</html>
